@@ -42,3 +42,11 @@ node test.js
 ## AI tools used
 
 Muse and Claude were used to build and review this project.
+
+## Known issues
+
+- Data is stored per browser and is not shared between devices.
+- Demo time slots expire after a few days; use Reset demo.
+- A started session cannot be cancelled, so credits stay held until the mentor
+  completes it.
+- The unrefunded half of a late cancellation is not paid to the mentor.
