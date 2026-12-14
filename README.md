@@ -3,6 +3,8 @@
 **Roll Number: 2601070017**
 Ankit Kaushik Sharma, PW Institute of Innovation, Lucknow
 
+**Live link:** https://skill-swap-eta-teal.vercel.app/
+
 SkillSwap is a peer skill exchange platform. Students list skills they can
 teach, book sessions with each other, and pay in time credits instead of money.
 
@@ -39,4 +41,4 @@ node test.js
 
 ## AI tools used
 
-Muse (Bholu) and Claude were used to build and review this project.
+Muse and Claude were used to build and review this project.
