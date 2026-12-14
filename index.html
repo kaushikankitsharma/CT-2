@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="description" content="SkillSwap — a peer skill exchange and time-credit platform where students teach what they know and learn what they need.">
+<title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" aria-label="SkillSwap home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="M13 3l4 4-4 4"/><path d="M20 17H7"/><path d="M11 13l-4 4 4 4"/></svg>
+      </span>
+      <span class="brand-name">SkillSwap</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="member-switch">
+        <label for="memberSelect">Viewing as</label>
+        <select id="memberSelect" aria-label="Switch demo member"></select>
+      </div>
+      <div class="balance-pill" id="balancePill" title="Your credit balance">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="balancePillValue">10</span><span class="balance-pill-label">credits</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-small" id="resetBtn">Reset demo</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="hero-kicker reveal-line">Peer Skill Exchange &amp; Time-Credit Platform</p>
+      <h1 id="heroTitle" class="reveal-line reveal-delay">Teach one hour.<br>Learn one hour.</h1>
+      <p class="hero-sub reveal-line reveal-delay-2">Students list skills they can teach, book sessions with each other, and pay in time credits instead of money. Every credit is tracked in a ledger — nothing is created, nothing is lost.</p>
+      <div class="roll-badge" role="note" aria-label="Student roll number">
+        <span class="roll-badge-label">Roll Number</span>
+        <span class="roll-badge-value">2601070017</span>
+        <span class="roll-badge-name">Ankit Kaushik Sharma · PW Institute of Innovation, Lucknow</span>
+      </div>
+    </div>
+      <div class="hero-avatars" id="heroAvatars" aria-label="Switch demo member"></div>
+  </section>
+
+  <nav class="tabs" aria-label="SkillSwap sections" role="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="marketplace" id="tab-marketplace">Marketplace</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="wallet" id="tab-wallet">Credit Wallet</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sessions" id="tab-sessions">My Sessions</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="mentor" id="tab-mentor">Mentor Desk</button>
+  </nav>
+
+  <section class="panel is-active" id="panel-marketplace" role="tabpanel" aria-labelledby="tab-marketplace">
+    <div class="toolbar card">
+      <div class="field field-search">
+        <label for="searchInput">Search by skill or mentor</label>
+        <div class="search-wrap">
+          <input type="search" id="searchInput" maxlength="80" placeholder="Try Python or Priya" autocomplete="off">
+          <button type="button" class="clear-btn" id="clearSearchBtn" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter"></select>
+      </div>
+      <div class="field">
+        <label for="levelFilter">Level</label>
+        <select id="levelFilter">
+          <option value="">All levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="rating-desc" selected>Rating: high to low</option>
+          <option value="cost-asc">Credit cost: low to high</option>
+          <option value="cost-desc">Credit cost: high to low</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="results-line" id="resultsLine" aria-live="polite"></p>
+    <div class="offer-grid" id="offerGrid"></div>
+    <div class="empty-state card" id="marketplaceEmpty" hidden>
+      <h2>No offers match your search</h2>
+      <p>Try a different skill, mentor, category or level — or clear the filters to see every offer again.</p>
+      <button type="button" class="btn btn-dark" id="clearFiltersBtn">Clear all filters</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-wallet" role="tabpanel" aria-labelledby="tab-wallet" hidden>
+    <div class="wallet-layout">
+      <div class="card wallet-summary">
+        <p class="card-kicker">Credit wallet</p>
+        <h2 id="walletOwner">—</h2>
+        <div class="wallet-balance"><span id="walletBalance">10</span><span class="wallet-balance-unit">credits</span></div>
+        <p class="wallet-reconcile" id="walletReconcile"></p>
+        <div class="wallet-actions">
+          <button type="button" class="btn btn-dark" id="exportCsvBtn">Export ledger (CSV)</button>
+        </div>
+        <p class="hint">Booking deducts credits immediately. A mentor is paid only when the session is marked completed. Cancelling at least 2 hours before start refunds in full; later refunds 50%, rounded down.</p>
+      </div>
+      <div class="card ledger-card">
+        <div class="card-head">
+          <h2>Transaction ledger</h2>
+          <span class="pill" id="ledgerCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Session</th><th scope="col" class="num">Amount</th></tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="ledgerEmpty" hidden>
+          <h3>No transactions yet</h3>
+          <p>Your starting balance is 10 credits. Book a session from the Marketplace and the deduction will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sessions" role="tabpanel" aria-labelledby="tab-sessions" hidden>
+    <div class="section-head">
+      <div>
+        <h2>My Sessions</h2>
+        <p class="section-sub" id="sessionsSub"></p>
+      </div>
+      <span class="pill" id="activeCountPill"></span>
+    </div>
+    <div class="session-list" id="sessionList"></div>
+    <div class="empty-state card" id="sessionsEmpty" hidden>
+      <h2>No sessions yet</h2>
+      <p>When you book a skill session it will appear here with its booking ID, time and status.</p>
+      <button type="button" class="btn btn-dark" data-goto="marketplace">Browse the Marketplace</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-mentor" role="tabpanel" aria-labelledby="tab-mentor" hidden>
+    <div class="mentor-layout">
+      <form class="card" id="createOfferForm" novalidate>
+        <p class="card-kicker">Mentor desk</p>
+        <h2>Create a skill offer</h2>
+        <p class="hint" id="createAsHint"></p>
+
+        <div class="field">
+          <label for="offerTitle">Skill title *</label>
+          <input type="text" id="offerTitle" maxlength="80" placeholder="e.g. Python Basics: Functions and Loops" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="offerDescription">Short description</label>
+          <textarea id="offerDescription" maxlength="220" rows="2" placeholder="What will the learner be able to do after this session?"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="offerCategory">Category *</label>
+            <select id="offerCategory"></select>
+          </div>
+          <div class="field">
+            <label for="offerLevel">Level *</label>
+            <select id="offerLevel">
+              <option value="">Select level</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="offerDuration">Duration *</label>
+            <select id="offerDuration">
+              <option value="">Select duration</option>
+              <option value="30">30 minutes</option>
+              <option value="60">60 minutes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="offerCost">Credit cost (1-5) *</label>
+            <input type="number" id="offerCost" min="1" max="5" step="1" inputmode="numeric" placeholder="3">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="slotInput">Time slots * <span class="label-note">(at least one, within the next 7 days)</span></label>
+          <div class="slot-add-row">
+            <input type="datetime-local" id="slotInput">
+            <button type="button" class="btn btn-light gooey-add" id="addSlotBtn">
+              <span class="gooey-plus" aria-hidden="true">+</span> Add slot
+            </button>
+          </div>
+          <div class="slot-chip-row" id="draftSlotRow" aria-live="polite"></div>
+        </div>
+
+        <p class="form-error" id="createOfferError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-dark btn-block" id="createOfferBtn">Publish offer</button>
+      </form>
+
+      <div class="mentor-side">
+        <div class="card">
+          <div class="card-head">
+            <h2>Bookings on my offers</h2>
+            <span class="pill" id="mentorBookingCount"></span>
+          </div>
+          <p class="hint">Sorted by start time. Mark a session completed only after it has started — that is when the credits move into your wallet.</p>
+          <div class="session-list" id="mentorBookingList"></div>
+          <div class="empty-state" id="mentorBookingsEmpty" hidden>
+            <h3>No bookings yet</h3>
+            <p>When another member books one of your offers, the session will appear here.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>My offers</h2><span class="pill" id="myOfferCount"></span></div>
+          <div class="my-offer-list" id="myOfferList"></div>
+          <div class="empty-state" id="myOffersEmpty" hidden>
+            <h3>You have not listed a skill yet</h3>
+            <p>Create your first offer with the form and other members can book it.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Top mentors</h2><span class="pill">by completed sessions</span></div>
+          <ol class="leaderboard" id="leaderboard"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>SkillSwap</strong> · Roll Number <strong>2601070017</strong> · Ankit Kaushik Sharma</p>
+  <p class="footer-note">Demo data only — fictional members and offers. Data is stored in your browser (local storage) and survives a refresh. Use Reset demo to restore fresh starting data and time slots.</p>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalCard">
+    <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close dialog">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
